@@ -106,7 +106,7 @@ def busca(key, corpo, tentativas=3):
             if not j.get("timed_out"):
                 return j["hits"]["hits"]
         except Exception as e:  # rede instável: tenta de novo, com pausa
-            print("  tentativa", t + 1, "falhou:", type(e).__name__, flush=True)
+            print("  tentativa", t + 1, "falhou:", type(e).__name__, getattr(e, "code", ""), flush=True)
         time.sleep(5 * (t + 1))
     return None
 
